@@ -1,0 +1,22 @@
+{
+  "tailwindCSS.experimental.configFile": "src/styles.scss",
+  "tailwindCSS.includeLanguages": {
+    "scss": "css",
+    "angular": "html"
+  },
+  "tailwindCSS.classAttributes": [
+    "class",
+    "ngClass"
+  ],
+  "tailwindCSS.colorDecorators": true,
+  "editor.colorDecorators": true,
+  "css.validate": false,
+  "scss.validate": false,
+  "less.validate": false,
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": true
+  }
+}

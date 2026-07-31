@@ -1,0 +1,27 @@
+<div class="flex h-screen bg-[#f0f2f5] gap-3 p-3">
+    <app-chat-sidebar class="hidden md:flex flex-col bg-white rounded-xl shadow-sm
+              w-full md:w-[280px] lg:w-[320px] xl:w-[360px]"></app-chat-sidebar>
+
+    <div class="flex-1 bg-white rounded-xl shadow-sm overflow-hidden">
+        <app-chat-window></app-chat-window>
+    </div>
+
+    <div class="hidden lg:flex flex-col bg-white rounded-xl shadow-sm
+              w-[280px] xl:w-[320px]">
+        <app-chat-right-sidebar />
+    </div>
+</div>
+
+<div class="chat-toast-layer">
+    @for (item of chatService.messageNotifications(); track item.senderId) {
+    <button class="chat-toast" (click)="openNotificationChat(item.senderId)">
+        <div class="chat-toast-title-row">
+            <span class="chat-toast-title">{{ item.senderName }} vua nhan</span>
+            @if (item.count > 1) {
+            <span class="chat-toast-count">+{{ item.count }}</span>
+            }
+        </div>
+        <p class="chat-toast-preview">{{ item.previewContent }}</p>
+    </button>
+    }
+</div>

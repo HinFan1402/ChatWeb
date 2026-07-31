@@ -1,0 +1,93 @@
+<form #userForm="ngForm" class="flex min-h-screen bg-gray-100 bg-gradient-to-br from-white to-indigo-600"
+  (ngSubmit)="register()">
+
+  <div class="hidden md:flex w-4/6 items-center justify-center">
+    <div class="w-[70%] h-[70%] bg-no-repeat bg-contain bg-center" style="background-image: url('/register.svg')">
+    </div>
+  </div>
+
+  <div class="flex w-full md:w-1/2 items-center justify-center">
+    <div class="bg-white p-8 rounded-2xl w-[380px] flex flex-col gap-5 shadow-xl">
+
+      <div class="flex justify-center">
+        <img [src]="profilePicture" class="rounded-full w-20 h-20 object-cover shadow-md" />
+      </div>
+
+      <div class="text-center text-2xl font-semibold">Đăng ký</div>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Email</mat-label>
+
+        <input matInput required email name="email" [(ngModel)]="email" #emailModel="ngModel" />
+
+        @if(emailModel.touched){
+
+        @if(emailModel.errors?.['required']){
+        <mat-error>Email bắt buộc</mat-error>
+        }
+
+        @if(emailModel.errors?.['email']){
+        <mat-error>Email không hợp lệ</mat-error>
+        }
+
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Họ tên</mat-label>
+
+        <input matInput required name="username" [(ngModel)]="username" #nameModel="ngModel" />
+
+        @if(nameModel.touched && nameModel.errors?.['required']){
+        <mat-error>Bắt buộc nhập họ tên</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Mật khẩu</mat-label>
+
+        <input matInput [type]="hide() ? 'password' : 'text'" required minlength="6" name="password"
+          [(ngModel)]="password" #passModel="ngModel" />
+
+        <button mat-icon-button matSuffix type="button" (click)="togglePassWord($event)">
+          <mat-icon>
+            {{ hide() ? 'visibility' : 'visibility_off' }}
+          </mat-icon>
+        </button>
+
+        @if(passModel.touched){
+
+        @if(passModel.errors?.['required']){
+        <mat-error>Bắt buộc nhập mật khẩu</mat-error>
+        }
+
+        @if(passModel.errors?.['minlength']){
+        <mat-error>Tối thiểu 6 ký tự</mat-error>
+        }
+
+        }
+      </mat-form-field>
+
+      <input hidden type="file" (change)="onFileSelected($event)" #file />
+
+      <button mat-raised-button type="button" (click)="file.click()"
+        class="w-full flex items-center gap-2 justify-center">
+        <mat-icon>add_a_photo</mat-icon>
+        Tải ảnh lên
+      </button>
+
+      <button mat-raised-button color="primary" class="w-full h-11" [disabled]="userForm.invalid ">
+        Đăng ký
+      </button>
+
+      <div class="text-center text-sm">
+        Đã có tài khoản?
+        <span class="text-blue-500 cursor-pointer hover:underline" routerLink="/login">
+          Đăng nhập
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+</form>

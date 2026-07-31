@@ -1,6 +1,0 @@
-@ChatWeb_HostAddress = http://localhost:5072
-
-GET {{ChatWeb_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

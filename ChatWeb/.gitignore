@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.lscache
+*.db
+*.db-shm
+*.db-wal
+wwwroot/upload/
+appsettings.Development.json

@@ -1,0 +1,79 @@
+<form #loginForm="ngForm" class="flex min-h-screen bg-gray-100 bg-gradient-to-br from-white to-indigo-600"
+    (ngSubmit)="login()">
+
+
+    <div class="hidden md:flex w-4/6 items-center justify-center">
+        <div class="w-[70%] h-[70%] bg-no-repeat bg-contain bg-center" style="background-image: url('/register.svg')">
+        </div>
+    </div>
+
+    <div class="flex w-full md:w-1/2 items-center justify-center">
+        <div class="bg-white p-8 rounded-2xl w-[380px] flex flex-col gap-5 shadow-xl">
+
+            <div class="flex justify-center">
+                <div class="bg-white rounded-full w-20 h-20 flex items-center justify-center shadow-md">
+
+                    <mat-icon class="text-gray-500 flex items-center justify-center"
+                        style="font-size: 40px; width: 40px; height: 40px;">
+                        person
+                    </mat-icon>
+
+                </div>
+            </div>
+            <div class="text-center text-2xl font-semibold">Đăng nhập</div>
+
+
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Email</mat-label>
+
+                <input matInput required email name="email" [(ngModel)]="email" #emailModel="ngModel" />
+
+                @if(emailModel.touched){
+
+                @if(emailModel.errors?.['required']){
+                <mat-error>Email bắt buộc</mat-error>
+                }
+
+                @if(emailModel.errors?.['email']){
+                <mat-error>Email không hợp lệ</mat-error>
+                }
+
+                }
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-full">
+                <mat-label>Mật khẩu</mat-label>
+
+                <input matInput [type]="hide() ? 'password' : 'text'" required name="password" [(ngModel)]="password"
+                    #passModel="ngModel" />
+
+                <button mat-icon-button matSuffix type="button" (click)="togglePassWord($event)">
+                    <mat-icon>
+                        {{ hide() ? 'visibility' : 'visibility_off' }}
+                    </mat-icon>
+                </button>
+
+                @if(passModel.touched){
+
+                @if(passModel.errors?.['required']){
+                <mat-error>Bắt buộc nhập mật khẩu</mat-error>
+                }
+
+                }
+            </mat-form-field>
+
+            <button mat-raised-button color="primary" class="w-full h-11" [disabled]="loginForm.invalid">
+                Đăng nhập
+            </button>
+
+            <div class="text-center text-sm">
+                Chưa có tài khoản?
+                <span class="text-blue-500 cursor-pointer hover:underline" routerLink="/register">
+                    Đăng ký
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+</form>
